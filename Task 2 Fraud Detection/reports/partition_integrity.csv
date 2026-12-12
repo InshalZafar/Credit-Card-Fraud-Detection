@@ -1,0 +1,10 @@
+,passed
+training_sorted,True
+validation_sorted,True
+test_sorted,True
+partition_completeness,True
+training_validation_id_isolation,True
+training_test_id_isolation,True
+validation_test_id_isolation,True
+training_validation_time_isolation,True
+validation_test_time_isolation,True

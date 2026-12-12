@@ -1,0 +1,24 @@
+original_column,decision,justification,present_after_cleaning
+Unnamed: 0,Excluded,Exported row index with no predictive meaning.,False
+trans_date_trans_time,Transformed,Used for chronological splitting and temporal features.,True
+cc_num,Excluded,Sensitive card identifier and potential memorization risk.,True
+merchant,Excluded,High-cardinality identifier excluded from the baseline.,True
+category,Retained,Category-specific fraud variation observed during EDA.,True
+amt,Transformed,Logarithmic transformation to compress large values.,True
+first,Excluded,Personally identifying information.,True
+last,Excluded,Personally identifying information.,True
+gender,Excluded,Unnecessary demographic attribute for the baseline.,True
+street,Excluded,Sensitive personal address information.,True
+city,Excluded,High-cardinality geographic attribute.,True
+state,Excluded,Direct regional encoding excluded from the baseline.,True
+zip,Excluded,Detailed geographic identifier and demographic proxy.,True
+lat,Transformed,Used to calculate customer-to-merchant distance.,True
+long,Transformed,Used to calculate customer-to-merchant distance.,True
+city_pop,Transformed,Logarithmic transformation of population size.,True
+job,Excluded,High-cardinality occupation and potential demographic proxy.,True
+dob,Transformed,Used to calculate age at transaction time.,True
+trans_num,Excluded,Unique identifier retained for data integrity checks only.,True
+unix_time,Excluded,Inconsistent with the selected transaction timestamp.,True
+merch_lat,Transformed,Used to calculate customer-to-merchant distance.,True
+merch_long,Transformed,Used to calculate customer-to-merchant distance.,True
+is_fraud,Target,"Binary prediction label, excluded from model inputs.",True

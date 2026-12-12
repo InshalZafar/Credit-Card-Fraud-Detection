@@ -1,0 +1,12 @@
+,train,validation
+log_amount,0,0
+age,0,0
+log_city_pop,0,0
+distance_km,0,0
+hour_sin,0,0
+hour_cos,0,0
+category,0,0
+day_of_week,0,0
+month,0,0
+is_weekend,0,0
+is_night,0,0

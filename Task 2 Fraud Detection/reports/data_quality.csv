@@ -1,0 +1,11 @@
+,train,test
+rows,1296675,555719
+columns,23,23
+missing,0,0
+duplicate_rows,0,0
+duplicate_ids,0,0
+invalid_labels,0,0
+negative_amounts,0,0
+invalid_dates,0,0
+invalid_birth_dates,0,0
+invalid_coordinates,0,0

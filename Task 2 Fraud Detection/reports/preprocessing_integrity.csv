@@ -1,0 +1,3 @@
+partition,rows,features,finite
+train,1037340,43,True
+validation,259335,43,True

@@ -1,0 +1,9 @@
+,train,test
+non_finite_amounts,0.0,0.0
+zero_amounts,0.0,0.0
+invalid_transaction_timestamps,0.0,0.0
+invalid_unix_timestamps,0.0,0.0
+exact_timestamp_matches,0.0,0.0
+unique_timestamp_offsets,2.0,1.0
+most_common_offset_seconds,220838400.0,220924800.0
+most_common_offset_count,924311.0,555719.0

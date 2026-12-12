@@ -1,0 +1,17 @@
+# Task 2 execution summary
+- Development rows: 1,037,340
+- Validation rows: 259,335
+- Reserved test rows: 555,719
+- Development fraud rate: 0.5753%
+- Highest category fraud rate: shopping_net
+- Highest hourly fraud rate: 22
+- Highest weekday fraud rate: Friday
+- Tuning sample: 150,000
+- Training imbalance ratio: 172.82
+- Engineered features: 11
+- Transformed features: 43
+- Chronological folds: 3
+- Partition integrity, feature exclusion, preprocessing, artifact and inference smoke tests passed.
+- Test reserved for final evaluation; no test features generated.
+- Dataset provenance and selected-copy license require confirmation before public submission.
+- No models trained. Next: weighted/unweighted Logistic Regression, Random Forest and XGBoost.
