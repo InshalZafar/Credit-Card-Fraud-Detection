@@ -1,0 +1,22 @@
+{
+  "python": "3.14.6",
+  "pandas": "3.0.3",
+  "numpy": "2.4.6",
+  "scikit_learn": "1.9.0",
+  "seed": 42,
+  "files_opened": [
+    "train.parquet",
+    "validation.parquet",
+    "tuning_sample.parquet"
+  ],
+  "test_file_opened": false,
+  "chosen_C": {
+    "LogReg (no weights)": 10.0,
+    "LogReg (balanced weights)": 0.001
+  },
+  "rows": {
+    "train": 1037340,
+    "validation": 259335,
+    "tuning_sample": 150000
+  }
+}

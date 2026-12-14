@@ -30,22 +30,28 @@ model development.
 
 ## Dataset
 
-The project uses a publicly available synthetic credit card
-transaction dataset distributed through Kaggle.
+**The data is simulated, not real.** The transactions were
+generated with the Sparkov Data Generation tool. They are not
+real customer or bank records, so no real person's card data
+is used, and results should not be read as real-world
+performance.
 
 - Dataset: Credit Card Fraud Detection
-- Source: https://www.kaggle.com/datasets/kaushalnandania/credit-card-fraud-detection
+- Source used: https://www.kaggle.com/datasets/kaushalnandania/credit-card-fraud-detection
+  (files `train.csv` and `test.csv`)
+- Likely original: https://www.kaggle.com/datasets/kartik2112/fraud-detection
+  (CC0: Public Domain), generated with
+  https://github.com/namebrandon/Sparkov_Data_Generation
 - Target variable: `is_fraud`
 - Legitimate transaction: 0
 - Fraudulent transaction: 1
 - Original columns: 23
-- Total transactions: 1,852,394
+- Total transactions: 1,852,394 (1,296,675 in `train.csv`,
+  555,719 in `test.csv`)
 
-The dataset is not bundled with this repository.
-
-The exact dataset provenance, attribution, and applicable
-license must be verified against the Kaggle dataset listing
-before redistribution.
+The dataset is not bundled with this repository. The licence
+of the redistributed copy should be confirmed on its Kaggle
+page before the data itself is shared.
 
 ## Dataset Partitioning
 
@@ -53,18 +59,49 @@ A chronological splitting strategy is used instead of random
 splitting to preserve the temporal nature of financial
 transactions and reduce future information leakage.
 
-| Partition | Transactions | Purpose |
-|---|---:|---|
-| Training | 1,037,340 | Feature analysis and preprocessing fitting |
-| Validation | 259,335 | Subsequent model validation |
-| Independent Test | 555,719 | Final model evaluation |
+`train.csv` was sorted by `trans_date_trans_time`. The row at
+position 80% gives the cutoff **2020-03-06 07:16:43**: earlier
+rows form the training partition, the rest form validation.
+`test.csv` is kept exactly as supplied.
 
-The original training dataset is divided into chronological
-training and validation partitions using an approximately
-80:20 ratio.
+| Partition | Transactions | Fraud | Fraud rate | First transaction | Last transaction | Purpose |
+|---|---:|---:|---:|---|---|---|
+| Training | 1,037,340 | 5,968 | 0.5753% | 2019-01-01 00:00:18 | 2020-03-06 07:15:17 | EDA, preprocessing fit, model training |
+| Validation | 259,335 | 1,538 | 0.5931% | 2020-03-06 07:16:43 | 2020-06-21 12:13:37 | Model selection and threshold choice |
+| Independent Test | 555,719 | 2,145 | 0.3860% | 2020-06-21 12:14:25 | 2020-12-31 23:59:34 | Final evaluation only (Task 4) |
 
-The independent test partition is reserved for final model
-evaluation.
+The partitions do not overlap in time or in transaction IDs
+(checked in `reports/partition_integrity.csv`).
+
+### Why the training fraud rate is 0.5753% and not 0.579%
+
+The project plan reported 0.579%. That is the fraud rate of the
+**whole** `train.csv` file: 7,506 fraud cases in 1,296,675 rows.
+
+**No rows were removed or edited.** The audit found no
+duplicates, missing values or invalid labels, so every row was
+kept. The only change is that the latest 259,335 rows
+(2020-03-06 07:16:43 to 2020-06-21 12:13:37, including 1,538
+fraud cases) moved into the validation partition. That period
+has a slightly higher fraud rate (0.5931%), so the remaining
+first 80% has a slightly lower one: 5,968 / 1,037,340 = 0.5753%.
+
+| Rows | Transactions | Fraud | Fraud rate |
+|---|---:|---:|---:|
+| Whole `train.csv` (plan) | 1,296,675 | 7,506 | 0.5789% |
+| Training partition (first 80%) | 1,037,340 | 5,968 | 0.5753% |
+| Validation partition (last 20%) | 259,335 | 1,538 | 0.5931% |
+
+### Use of the test file
+
+The test file was **not used for any decision**. In Task 2 it was
+opened only for integrity checks: schema, missing values,
+duplicates, label and timestamp validity, and a check that it
+starts after the validation period with no shared transaction
+IDs. No statistic from it was used for EDA, feature choice,
+preprocessing, class weights or the split. No test feature file
+is produced. An older `data/processed/test.parquet` from an
+earlier run may exist locally; it is obsolete and is never read.
 
 ## Data Quality and Integrity
 
@@ -78,12 +115,40 @@ The data preparation process includes:
 - Chronological partition integrity checks.
 - Cross-partition transaction overlap prevention.
 
-An inconsistency was identified between the Unix timestamp
-and the readable transaction timestamp.
+### Timestamp inconsistency and how it was fixed
 
-The readable transaction timestamp was selected as the
-consistent temporal reference, while `unix_time` was excluded
-from model inputs.
+Every row has two timestamps: the readable
+`trans_date_trans_time` and the numeric `unix_time`. They never
+agree. When `unix_time` is converted to a date it falls about
+seven years earlier (2012–2013 instead of 2019–2020), with the
+same time of day:
+
+| File | Offset (readable − unix) | Rows |
+|---|---:|---:|
+| train.csv | 2,557 days | 372,364 |
+| train.csv | 2,556 days | 924,311 |
+| test.csv | 2,557 days | 555,719 |
+
+A follow-up check showed that `unix_time` is the readable time
+shifted back by exactly seven calendar years for 99.86% of
+rows. The remaining 1,859 rows all fall on 2019-02-28 and map
+to the leap day 2012-02-29. That leap day is why there are two
+offsets (2,556 and 2,557 days). So `unix_time` is a shifted copy
+of the readable time and adds no information.
+
+The fix:
+
+1. `trans_date_trans_time` is the single time reference. It
+   matches the 2019–2020 period of the data and is used for
+   sorting, the chronological split, the folds and all time
+   features (hour, day of week, month, weekend, night).
+2. `unix_time` is dropped from the model inputs and never used
+   for ordering.
+3. The raw files are not edited; the choice is applied in code
+   (`clean()` in the notebook and `engineer_features()` in
+   `src/preprocessing.py`).
+
+The analysis is in `reports/timestamp_offset_analysis.csv`.
 
 ## Exploratory Data Analysis
 
@@ -202,9 +267,9 @@ No predictive models are trained or evaluated during Task 2.
 ## Project Structure
 
 ```text
-Credit-Card-Fraud-Detection/
+Task 2 Fraud Detection/
 |
-|-- Task_2.ipynb
+|-- Task_2_Final.ipynb
 |-- README.md
 |-- requirements.txt
 |-- .gitignore
@@ -245,8 +310,13 @@ unless explicitly requested.
 
 ### 1. Open the project directory
 
-Extract the project archive and open a terminal inside
-the extracted directory.
+Clone the repository and open a terminal inside the
+`Task 2 Fraud Detection` folder:
+
+```bash
+git clone <repository-url>
+cd "Credit-Card-Fraud-Detection/Task 2 Fraud Detection"
+```
 
 ### 2. Create a virtual environment (recommended)
 
@@ -274,8 +344,9 @@ python -m pip install -r requirements.txt
 
 ### 4. Prepare the dataset
 
-Optionally place the original `archive.zip` in the project
-root to avoid downloading the dataset again.
+Optionally place the original Kaggle `archive.zip` (containing
+`train.csv` and `test.csv`) in this folder to avoid downloading
+the dataset again.
 
 Otherwise, the notebook attempts to obtain the dataset
 through KaggleHub.
@@ -286,8 +357,9 @@ through KaggleHub.
 python -m jupyter notebook
 ```
 
-Open `Task_2.ipynb`, select the appropriate Python kernel,
-restart the kernel, and execute all cells sequentially.
+Open `Task_2_Final.ipynb`, select the `.venv` kernel, restart
+the kernel and run all cells. The notebook writes the processed
+files to `data/processed/`, which the Task 3 notebook reads.
 
 ### 6. Verify the results
 

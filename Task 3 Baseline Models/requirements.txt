@@ -1,0 +1,16 @@
+# Data processing
+pandas>=2.0,<4
+numpy>=1.24,<3
+pyarrow
+
+# Modelling and evaluation
+scikit-learn>=1.3,<2
+joblib
+
+# Visualization
+matplotlib>=3.7
+
+# Notebook environment
+jupyter
+ipykernel
+nbconvert

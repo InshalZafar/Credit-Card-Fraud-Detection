@@ -1,0 +1,4 @@
+rows_used,rows,fraud,fraud_rate_pct
+"Original training file (plan, Task 1)",1296675,7506,0.5788651743883394
+Training partition: first 80% (Task 2),1037340,5968,0.5753176393467908
+Validation partition: last 20% (Task 2),259335,1538,0.5930553145545336

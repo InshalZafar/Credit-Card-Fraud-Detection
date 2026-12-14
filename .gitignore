@@ -1,0 +1,17 @@
+# Safety net for the whole repository: never commit data, models or environments.
+.venv/
+venv/
+__pycache__/
+.ipynb_checkpoints/
+data/
+artifacts/
+*.parquet
+*.joblib
+*.pkl
+archive.zip
+fraudTrain.csv
+fraudTest.csv
+train.csv
+test.csv
+kaggle.json
+.env
