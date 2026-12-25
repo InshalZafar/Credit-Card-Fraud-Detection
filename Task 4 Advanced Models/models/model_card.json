@@ -1,0 +1,71 @@
+{
+  "model": "Random Forest",
+  "params": {
+    "min_samples_leaf": 3,
+    "max_features": 0.5,
+    "max_depth": 16,
+    "class_weight": null
+  },
+  "threshold": 0.1345569259655172,
+  "threshold_rule": "lowest total cost on validation A; missed fraud = transaction amount, false alert = $25",
+  "input": "the 11 engineered features from engineer_features() in Task 2 src/preprocessing.py",
+  "features": [
+    "log_amount",
+    "age",
+    "log_city_pop",
+    "distance_km",
+    "hour_sin",
+    "hour_cos",
+    "category",
+    "day_of_week",
+    "month",
+    "is_weekend",
+    "is_night"
+  ],
+  "output": "predict_proba(...)[:, 1] is the fraud score; flag the transaction when score >= threshold",
+  "trained_on": {
+    "rows": 1037340,
+    "from": "2019-01-01 00:00:18",
+    "to": "2020-03-06 07:15:17"
+  },
+  "validation": {
+    "pr_auc": 0.9195438568938711,
+    "validation_B_at_threshold": {
+      "precision": 0.7663551401869159,
+      "recall": 0.8870192307692307,
+      "f1": 0.8222841225626741
+    }
+  },
+  "versions": {
+    "python": "3.14.6",
+    "scikit_learn": "1.9.0",
+    "xgboost": "3.3.0",
+    "pandas": "3.0.3",
+    "numpy": "2.4.6"
+  },
+  "pipeline_file": "fraud_pipeline.joblib",
+  "pipeline_sha256": "d23314dbf2952ada6e970935ced73d1be75ad5e49b7c6fc4612469f05ec42683",
+  "frozen_before_test": true,
+  "data_note": "Simulated data (Sparkov); not evidence of real-world performance.",
+  "test": {
+    "rows": 555719,
+    "fraud": 2145,
+    "threshold": 0.1345569259655172,
+    "precision": 0.6854990583804144,
+    "recall": 0.8484848484848485,
+    "f1": 0.7583333333333333,
+    "pr_auc": 0.8788554467831888,
+    "roc_auc": 0.9960425608297439,
+    "alerts": 2655,
+    "tp": 1820,
+    "fp": 835,
+    "fn": 325,
+    "tn": 552739,
+    "alerts_per_1000_tx": 4.777594431718189,
+    "missed_fraud_usd": 50305.4,
+    "false_alert_usd": 20875.0,
+    "total_cost_usd": 71180.4,
+    "cost_without_model_usd": 1133324.6800000002,
+    "saving_pct": 93.7193285158142
+  }
+}

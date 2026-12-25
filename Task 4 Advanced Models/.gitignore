@@ -1,0 +1,42 @@
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Jupyter checkpoints
+.ipynb_checkpoints/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Datasets (never committed)
+data/
+*.parquet
+archive.zip
+fraudTrain.csv
+fraudTest.csv
+train.csv
+test.csv
+
+# Scratch model files
+artifacts/
+*.pkl
+*.joblib
+
+# The final fitted pipeline IS committed: the web app (Task 5) loads it.
+!models/
+!models/fraud_pipeline.joblib
+
+# Credentials
+.env
+.env.*
+kaggle.json
+
+# IDE and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.tmp
+*.log

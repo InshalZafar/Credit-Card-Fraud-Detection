@@ -1,0 +1,13 @@
+{
+  "python": "3.14.6",
+  "files_opened_before_freeze": [
+    "train.parquet",
+    "validation.parquet",
+    "tuning_sample.parquet"
+  ],
+  "test_opened_after_freeze": true,
+  "final_model": "Random Forest",
+  "threshold": 0.1345569259655172,
+  "pipeline_sha256": "d23314dbf2952ada6e970935ced73d1be75ad5e49b7c6fc4612469f05ec42683",
+  "seed": 42
+}

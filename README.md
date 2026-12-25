@@ -12,7 +12,7 @@ notebook and README.
 | 1. Project plan | (submitted as a document) | Done |
 | 2. Data audit, EDA, features, preprocessing | [`Task 2 Fraud Detection/`](Task%202%20Fraud%20Detection/) | Done |
 | 3. Baseline models | [`Task 3 Baseline Models/`](Task%203%20Baseline%20Models/) | Done |
-| 4. Advanced models and final test evaluation | — | Next |
+| 4. Advanced models and final test evaluation | [`Task 4 Advanced Models/`](Task%204%20Advanced%20Models/) | Done |
 | 5–6. Web application and deployment | — | Planned |
 
 ## Dataset
@@ -75,12 +75,12 @@ earlier 80% left for training has a slightly lower one:
 
 ### Use of the test file
 
-The test file has **not been used for any decision**. In Task 2 it was opened
-only for integrity checks: schema, missing values, duplicates, timestamp format,
-and confirming that it starts after validation with no shared IDs. Nothing from
-it was used for EDA, features, preprocessing, class weights, model choice or
-thresholds. Task 3 does not open it at all. It will be used once, in Task 4, to
-evaluate the final model.
+The test file was **not used for any decision**. In Task 2 it was opened only
+for integrity checks: schema, missing values, duplicates, timestamp format, and
+confirming that it starts after validation with no shared IDs. Task 3 did not open
+it. In Task 4 it was used **once**, after the final model and threshold had been
+saved to disk, to produce the final results below. Nothing was changed after
+that.
 
 ## Task 3 baseline results (validation)
 
@@ -94,6 +94,23 @@ Precision, recall and F1 use threshold 0.5. The final model will be selected by
 **average precision (PR-AUC) on validation**. Details, cross-validation results,
 threshold choice and the precision–recall curve are in the
 [Task 3 README](Task%203%20Baseline%20Models/README.md).
+
+## Task 4 final results
+
+Random Forest was selected by validation PR-AUC (**0.920**, against 0.433 for the
+baseline and 0.906 for XGBoost). Its alert threshold (**0.135**) was chosen on the
+first half of validation by weighing the cost of a missed fraud (the transaction
+amount) against a false alert ($25). Evaluated once on the test file
+(**simulated data**):
+
+| Precision | Recall | F1 | PR-AUC | Fraud caught | Missed | False alerts |
+|---:|---:|---:|---:|---:|---:|---:|
+| 0.686 | 0.849 | 0.758 | 0.879 | 1,820 | 325 | 835 |
+
+The fitted pipeline for the web app is
+[`Task 4 Advanced Models/models/fraud_pipeline.joblib`](Task%204%20Advanced%20Models/models/).
+All models, the threshold choice and the monthly analysis are in the
+[Task 4 README](Task%204%20Advanced%20Models/README.md).
 
 ## How to run
 
@@ -112,6 +129,9 @@ cd Credit-Card-Fraud-Detection
 2. **Task 3 (baselines).** In `Task 3 Baseline Models/`, install that folder's
    `requirements.txt` and run `Task_3_Baseline_Models.ipynb`. It reads the
    Task 2 processed files and takes under a minute.
+3. **Task 4 (advanced models).** In `Task 4 Advanced Models/`, install that folder's
+   `requirements.txt` and run `Task_4_Advanced_Models.ipynb` (about 30 minutes).
+   Section 9 reads the test file from the original Kaggle `archive.zip`.
 
 See each task's README for step-by-step commands.
 
@@ -126,7 +146,12 @@ Credit-Card-Fraud-Detection/
 |   |-- figures/  reports/         EDA charts and audit reports
 |   |-- README.md  requirements.txt
 |-- Task 3 Baseline Models/
-    |-- Task_3_Baseline_Models.ipynb   Dummy and Logistic Regression baselines
-    |-- figures/  reports/             PR curve and results tables
+|   |-- Task_3_Baseline_Models.ipynb   Dummy and Logistic Regression baselines
+|   |-- figures/  reports/             PR curve and results tables
+|   |-- README.md  requirements.txt
+|-- Task 4 Advanced Models/
+    |-- Task_4_Advanced_Models.ipynb   Random Forest, XGBoost, threshold, test evaluation
+    |-- models/                        saved pipeline + model card (web app)
+    |-- figures/  reports/             comparison, test and monthly results
     |-- README.md  requirements.txt
 ```

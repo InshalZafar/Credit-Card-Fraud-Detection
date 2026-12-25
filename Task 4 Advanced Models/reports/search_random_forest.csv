@@ -1,0 +1,13 @@
+model,config,params,pr_auc_mean,pr_auc_std,roc_auc_mean,fit_seconds_mean
+Random Forest,5,"{""min_samples_leaf"": 3, ""max_features"": 0.5, ""max_depth"": 16, ""class_weight"": null}",0.8491696716988811,0.031101037569348833,0.9881654717991637,17.10247556665369
+Random Forest,11,"{""min_samples_leaf"": 1, ""max_features"": 0.3, ""max_depth"": 24, ""class_weight"": ""balanced_subsample""}",0.8349011133068133,0.0262669133517227,0.9895104069437392,9.114969266675567
+Random Forest,7,"{""min_samples_leaf"": 3, ""max_features"": 0.5, ""max_depth"": 24, ""class_weight"": ""balanced_subsample""}",0.8327720264274788,0.02996222914593781,0.990699928569314,15.085960199998226
+Random Forest,10,"{""min_samples_leaf"": 10, ""max_features"": 0.5, ""max_depth"": null, ""class_weight"": null}",0.8152779681150881,0.04769947842250892,0.9888032754586881,16.83043933333829
+Random Forest,9,"{""min_samples_leaf"": 1, ""max_features"": ""sqrt"", ""max_depth"": null, ""class_weight"": null}",0.8107107586981015,0.01848686853944191,0.982689034151576,6.217719299990374
+Random Forest,2,"{""min_samples_leaf"": 3, ""max_features"": 0.3, ""max_depth"": 16, ""class_weight"": ""balanced_subsample""}",0.803894773778144,0.03387143214003694,0.9880110122064937,11.256038299994543
+Random Forest,12,"{""min_samples_leaf"": 10, ""max_features"": 0.3, ""max_depth"": 16, ""class_weight"": null}",0.7859624169054849,0.04762222382785195,0.9871973033767749,9.083650400008386
+Random Forest,1,"{""min_samples_leaf"": 1, ""max_features"": 0.5, ""max_depth"": 16, ""class_weight"": ""balanced_subsample""}",0.7810470124799126,0.055770253052419234,0.9900292502826223,14.664594333347244
+Random Forest,4,"{""min_samples_leaf"": 10, ""max_features"": 0.5, ""max_depth"": 10, ""class_weight"": ""balanced_subsample""}",0.7787561150599744,0.05960380074510159,0.9893506661153895,16.002881599997636
+Random Forest,8,"{""min_samples_leaf"": 10, ""max_features"": 0.3, ""max_depth"": 10, ""class_weight"": null}",0.777960857147986,0.03681051315942938,0.9865212718898997,10.191478466673288
+Random Forest,3,"{""min_samples_leaf"": 3, ""max_features"": ""sqrt"", ""max_depth"": 16, ""class_weight"": ""balanced_subsample""}",0.7704583111853127,0.03523527479782333,0.9858837930253855,8.012641366687603
+Random Forest,6,"{""min_samples_leaf"": 30, ""max_features"": 0.3, ""max_depth"": 16, ""class_weight"": ""balanced_subsample""}",0.7381785976784925,0.06970050679422041,0.9882837730248353,10.27341413333003

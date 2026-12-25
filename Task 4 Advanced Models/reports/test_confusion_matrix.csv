@@ -1,0 +1,3 @@
+,predicted legitimate,predicted fraud
+actual legitimate,552739,835
+actual fraud,325,1820

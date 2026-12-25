@@ -1,0 +1,20 @@
+# Data processing
+pandas>=2.0,<4
+numpy>=1.24,<3
+pyarrow
+
+# Modelling and evaluation
+scikit-learn==1.9.0      # pinned: the saved pipeline must be loaded with the same version
+xgboost==3.3.0           # pinned for the same reason
+joblib
+
+# Visualization
+matplotlib>=3.7
+
+# Dataset download (only if archive.zip is not available locally)
+kagglehub
+
+# Notebook environment
+jupyter
+ipykernel
+nbconvert
