@@ -13,7 +13,8 @@ notebook and README.
 | 2. Data audit, EDA, features, preprocessing | [`Task 2 Fraud Detection/`](Task%202%20Fraud%20Detection/) | Done |
 | 3. Baseline models | [`Task 3 Baseline Models/`](Task%203%20Baseline%20Models/) | Done |
 | 4. Advanced models and final test evaluation | [`Task 4 Advanced Models/`](Task%204%20Advanced%20Models/) | Done |
-| 5–6. Web application and deployment | — | Planned |
+| 5. Web application | [`Task 5 Web App/`](Task%205%20Web%20App/) | Done |
+| 6. Deployment | — | Planned |
 
 ## Dataset
 
@@ -132,6 +133,10 @@ cd Credit-Card-Fraud-Detection
 3. **Task 4 (advanced models).** In `Task 4 Advanced Models/`, install that folder's
    `requirements.txt` and run `Task_4_Advanced_Models.ipynb` (about 30 minutes).
    Section 9 reads the test file from the original Kaggle `archive.zip`.
+4. **Task 5 (web app).** From the repository root, install
+   `Task 5 Web App/requirements.txt` and run
+   `streamlit run "Task 5 Web App/app.py"`. It uses the saved Task 4 pipeline and
+   does not need the dataset.
 
 See each task's README for step-by-step commands.
 
@@ -150,8 +155,14 @@ Credit-Card-Fraud-Detection/
 |   |-- figures/  reports/             PR curve and results tables
 |   |-- README.md  requirements.txt
 |-- Task 4 Advanced Models/
-    |-- Task_4_Advanced_Models.ipynb   Random Forest, XGBoost, threshold, test evaluation
-    |-- models/                        saved pipeline + model card (web app)
-    |-- figures/  reports/             comparison, test and monthly results
+|   |-- Task_4_Advanced_Models.ipynb   Random Forest, XGBoost, threshold, test evaluation
+|   |-- models/                        saved pipeline + model card (web app)
+|   |-- figures/  reports/             comparison, test and monthly results
+|   |-- README.md  requirements.txt
+|-- Task 5 Web App/
+    |-- app.py                         Streamlit app: single and batch prediction
+    |-- fraud_service.py               model loading, input validation, scoring
+    |-- sample_transactions.csv        example batch file
+    |-- tests/                         validation and app tests
     |-- README.md  requirements.txt
 ```

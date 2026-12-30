@@ -1,0 +1,7 @@
+streamlit>=1.50
+# The saved pipeline was made with scikit-learn 1.9.0; load it with the same version.
+scikit-learn==1.9.0
+pandas>=2.0,<4
+numpy
+joblib
+pytest

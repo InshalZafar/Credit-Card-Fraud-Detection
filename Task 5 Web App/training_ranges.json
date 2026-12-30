@@ -1,0 +1,50 @@
+{
+  "source": "Task 2 train partition (2019-01-01 to 2020-03-06), simulated data",
+  "rows": 1037340,
+  "numeric": {
+    "amount": {
+      "min": 1.0,
+      "p01": 1.26,
+      "median": 47.45,
+      "p99": 545.26,
+      "max": 28948.9
+    },
+    "age": {
+      "min": 13.92,
+      "p01": 16.72,
+      "median": 43.85,
+      "p99": 91.22,
+      "max": 95.34
+    },
+    "city_pop": {
+      "min": 23.0,
+      "p01": 53.0,
+      "median": 2456.0,
+      "p99": 1577385.0,
+      "max": 2906700.0
+    },
+    "distance_km": {
+      "min": 0.02,
+      "p01": 11.08,
+      "median": 78.21,
+      "p99": 132.06,
+      "max": 152.12
+    }
+  },
+  "categories": [
+    "entertainment",
+    "food_dining",
+    "gas_transport",
+    "grocery_net",
+    "grocery_pos",
+    "health_fitness",
+    "home",
+    "kids_pets",
+    "misc_net",
+    "misc_pos",
+    "personal_care",
+    "shopping_net",
+    "shopping_pos",
+    "travel"
+  ]
+}
